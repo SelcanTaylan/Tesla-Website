@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tesla</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="res2/icon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <style>
+        .slider,
+        .slider .carousel-item {
+            height: 70vh;
+        }
+
+        .slider img {
+            height: 80vh;
+            object-fit: cover;
+        }
+
+        .yazi {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: white;
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            background-color: #FFFFFF;
+            width: 40px;
+            border-radius: 20%;
+            height: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 15px black;
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            border: 3px solid black;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            filter: invert(1);
+        }
+
+        #slider3 {
+            object-fit: cover;
+            object-position: center 43%;
+        }
+
+        h1,
+        p {
+            color: #fff8f8;
+            text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.666);
+        }
+
+
+        header .conteiner-fluid {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        ul {
+            display: flex;
+            gap: 35px;
+            margin: 0;
+            padding: 0;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9em;
+        }
+
+        ul li {
+            list-style: none;
+        }
+
+        ul li a {
+            text-decoration: none;
+            color: #000000;
+            text-shadow: 0 0 1px black;
+
+        }
+
+        .icons {
+            display: flex;
+            gap: 20px;
+            font-size: 22px;
+            position: absolute;
+            right: 30px;
+        }
+
+        .icons i {
+            cursor: pointer;
+        }
+
+
+        .card img {
+            height: 400px;
+            width: 450px;
+            margin: 5px;
+            object-fit: cover;
+        }
+
+        .card-slider {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            display: flex;
+            padding-bottom: 10px;
+        }
+
+        .card-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card-item {
+            flex: 0 0 70%;
+            max-width: 950px;
+            height: 500px;
+            border-radius: 7px;
+            overflow: hidden;
+            position: relative;
+            scroll-snap-align: center;
+            transition: 0.4s;
+        }
+
+        .card-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            color: white;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background-color: #FFFFFF;
+        }
+
+        .carousel-indicators [data-bs-target] {
+            height: 15px;
+            width: 15px;
+            border: solid 0 rgb(255, 255, 255);
+            border-radius: 50%;
+        }
+
+        #card-indicators {
+            position: absolute;
+            bottom: -30px !important;
+            /* zorla aşağı */
+            color: #000000;
+        }
+
+        #card-indicators [data-bs-target] {
+            background-color: #000000;
+
+        }
+
+        .sol-yazi {
+            position: absolute;
+            bottom: 420px;
+            font-size: 18px;
+
+        }
+
+        #horizontal .card {
+            background-color: #F4F4F4;
+            border: 0;
+
+
+
+        }
+
+        #horizontal .card-text {
+            color: #000000;
+            text-shadow: none;
+        }
+
+        #horizontal .card-title {
+            font-size: 1.9em;
+            font-weight: bold;
+        }
+
+        #horizontal .btn {
+            background-color: #FFFFFF;
+            color: #000000;
+        }
+
+        #horizontal .card-body {
+            position: relative;
+            left: 4%;
+            top: 17%;
+        }
+
+        #horizontal .btn:hover {
+            background-color: #00000018;
+
+        }
+
+        /* Senin eklediğin .resim3 sınıfını kaldırabilirsin veya şöyle kullan */
+        .resim3 {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+        }
+
+        .text-ayar {
+            text-shadow: none;
+            color: #000000;
+        }
+
+        #h1-ayar {
+            font-weight: bold;
+            font-size: 3em;
+        }
+
+        .simple-box {
+            background-color: #F2F2F2;
+            border: #DEDFE0 solid 2px;
+            padding: 16px 28px;
+            border-radius: 8px;
+            font-size: 1.08rem;
+            font-weight: 500;
+            color: #111;
+            display: flex;
+            align-items: center;
+            min-width: 240px;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+            bottom: 12px;
+
+        }
+
+        .simple-box:hover {
+            background-color: #ebebeb;
+            transform: translateY(-2px);
+        }
+
+        /* Mobil için */
+        @media (max-width: 576px) {
+            .simple-box {
+                padding: 14px 20px;
+                font-size: 1rem;
+                min-width: 200px;
+            }
+        }
+
+        .kutu {
+            height: 60px;
+            margin-bottom: 0;
+            box-shadow: #5C5E62 0 0 2px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+        }
+
+        .tesla-footer {
+            text-align: center;
+            padding: 20px 10px;
+            font-size: 14px;
+            color: #5c5e62;
+            background-color: white;
+            font-weight: bold;
+            margin-bottom: 80px;
+        }
+
+
+
+        .footer-links a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #5a5c60;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="conteiner-fluid ">
+            <img src="res2/logu.png" alt="..." width="190" class="ps-4" pb-2>
+            <ul>
+                <li><a href="#">Araçlar</a></li>
+                <li><a href="#">Enerji</a></li>
+                <li><a href="#">Şarj İşlemi</a></li>
+                <li><a href="#">Keşfetmek</a></li>
+                <li><a href="#">Mağaza</a></li>
+            </ul>
+            <div class="icons">
+                <i class="bi bi-question-circle"></i>
+                <i class="bi bi-globe"></i>
+                <i class="bi bi-person-circle"></i>
+            </div>
+
+        </div>
+    </header>
+    <main>
+        <!--Giriş Slider-->
+        <div id="slider" class="carousel slide carousel-fade slider mb-5" data-bs-ride="carousel"
+            data-bs-interval="3000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#slider" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#slider" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#slider" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active position-relative">
+                    <img src="res2/kart1.avif" class="d-block w-100" alt="">
+                    <div class="yazi text-center">
+                        <h1 class="display-5 fw-bold">Model 3</h1>
+                        <p class="text-decoration-underline fs-5 mb-3">%0,99 Yıllık Faiz Oranı Mevcuttur</p>
+                        <button class="btn btn-primary fs-6  me-1 px-5">Şimdi Sipariş Verin</button>
+                        <button class="btn btn-light  fs-6 px-5">Stoklara Görüntüle</button>
+                    </div>
+                </div>
+                <div class="carousel-item position-relative">
+                    <img src="res2/kart1.1.avif" class="d-block w-100" alt="">
+                    <div class="yazi">
+                        <h1 class="display-4 fw-bold">Model Y</h1>
+                        <p class="text-decoration-underline fs-5 mb-3">%0,99 Yıllık Faiz Oranı Mevcuttur</p>
+                        <button class="btn btn-primary fs-6  me-1">Şimdi Sipariş Verin</button>
+                        <button class="btn btn-light  fs-6 ">Stoklara Görüntüle</button>
+                    </div>
+                </div>
+                <div class="carousel-item position-relative">
+                    <img src="res2/kart4.jpg" id="slider3" class="d-block w-100" alt="">
+                    <div class="yazi">
+                        <h1 class="display-5 fw-bold">Tam Otonom Sürüş (Denetimli)</h1>
+                        <p class="text-decoration-underline fs-5 mb-3">Aylık 99$ karşılığında temin edilebilir</p>
+                        <button class="btn btn-primary fs-6  me-1">FSD Demosu (Denetimli)</button>
+                        <button class="btn btn-light  fs-6 ">Daha fazla bilgi edin</button>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev mx-3" type="button" data-bs-target="#slider" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next mx-3" type="button" data-bs-target="#slider" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+        <!--Card Sliderler-->
+        <div id="slider2" class="carousel slide carousel-fade slider mb-4" data-bs-ride="carousel"
+            data-bs-interval="3000">
+            <div class="card-slider mx-3 mb-5">
+                <div class="carousel-indicators" id="card-indicators">
+                    <button type="button" data-bs-target="#slider2" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#slider2" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#slider2" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#slider2" data-bs-slide-to="3"></button>
+                    <button type="button" data-bs-target="#slider2" data-bs-slide-to="4"></button>
+                </div>
+                <!--1. Kart-->
+                <div class="card-item">
+                    <img src="res2/kart1.2.jpg">
+                    <div class="overlay">
+                        <h4 class="sol-yazi">Spor Sedan</h4>
+                        <h2 class="fs-1 mb-2">Model 3</h2>
+                        <div class="d-grid gap-2 d-md-block">
+                            <button class="btn btn-primary" type="button">Şimdi Sipariş Verin</button>
+                            <button class="btn btn-light" type="button">Daha Fazla Bilgi Edin</button>
+                        </div>
+                    </div>
+                </div>
+                <!--2. Kart-->
+                <div class="card-item">
+                    <img src="res2/kart6.jpg">
+                    <div class="overlay">
+                        <h4 class="sol-yazi">Orta boy SUV</h4>
+                        <h3>Model Y</h3>
+                        <div class="d-grid gap-2 d-md-block">
+                            <p class="text-decoration-underline fs-5">Aylık 459$'dan başlayan fiyatlarla kiralama imkanı
+                            </p>
+                            <button class="btn btn-primary" type="button">Şimdi Sipariş Verin</button>
+                            <button class="btn btn-light" type="button">Daha Fazla Bilgi Edin</button>
+                        </div>
+                    </div>
+                </div>
+                <!--3. Kart-->
+                <div class="card-item">
+                    <img src="res2/kart13.avif">
+                    <div class="overlay">
+                        <h4 class="sol-yazi">Lüks SUV</h4>
+                        <h3>Model X</h3>
+                        <div class="d-grid gap-2 d-md-block">
+                            <p class="text-decoration-underline fs-5">%3,99 Yıllık Faiz Oranı Mevcuttur
+                            </p>
+                            <button class="btn btn-primary" type="button">Şimdi Sipariş Verin</button>
+                            <button class="btn btn-light" type="button">Daha Fazla Bilgi Edin</button>
+                        </div>
+                    </div>
+                </div>
+                <!--4. Kart-->
+                <div class="card-item">
+                    <img src="res2/kart14.avif">
+                    <div class="overlay">
+                        <h4 class="sol-yazi">Lüks Sedan</h4>
+                        <h3>Model S</h3>
+                        <div class="d-grid gap-2 d-md-block">
+                            <p class="text-decoration-underline fs-5">%3,99 Yıllık Faiz Oranı Mevcuttur
+                            </p>
+                            <button class="btn btn-primary" type="button">Şimdi Sipariş Verin</button>
+                            <button class="btn btn-light" type="button">Daha Fazla Bilgi Edin</button>
+                        </div>
+                    </div>
+                </div>
+                <!--5. Kart-->
+                <div class="card-item ">
+                    <img src="res2/kart12.avif">
+                    <div class="overlay">
+                        <h4 class="sol-yazi">Hizmet Kamyonu</h4>
+                        <img src="res2/yazi.png" alt="..." class="yazires">
+                        <p class="text-decoration-underline fs-5">%3,99 Yıllık Faiz Oranı Mevcuttur </p>
+
+                        <div class="d-grid gap-2 d-md-block">
+                            <button class="btn btn-primary" type="button">Şimdi Sipariş Verin</button>
+                            <button class="btn btn-light" type="button">Daha Fazla Bilgi Edin</button>
+                        </div>
+                    </div>
+                </div>
+                <!--Buttonlar-->
+                <button id="btncarousel" class="carousel-control-prev mx-3" type="button" data-bs-target="#slider2"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button id="btncarousel" class="carousel-control-next mx-3" type="button" data-bs-target="#slider2"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+
+        </div>
+        <!-- Horizontal Cardlar -->
+        <div class="container-fluid my-5 px-1 px-md-3" id="horizontal">
+            <div class="row g-3 g-md-4">
+                <!-- 1. Kart  -->
+                <div class="col-12 col-md-6 ps-1 ps-md-2">
+                    <div class="card h-100 mb-0 shadow-sm border-0 rounded-3 overflow-hidden">
+                        <div class="row g-0 flex-row-reverse">
+                            <div class="col-5 col-sm-4">
+                                <img src="res2/kart5.jpg" class="img-fluid rounded-end h-100 object-fit-cover"
+                                    alt="Güncel Teklifler">
+                            </div>
+                            <div class="col-7 col-sm-8">
+                                <div class="card-body py-4 px-3">
+                                    <h5 class="card-title fw-bold">Güncel Teklifler</h5>
+                                    <p class="card-text">
+                                        Tesla araçlarında geçerli olan sınırlı süreli fırsatları keşfedin.
+                                    </p>
+                                    <a href="#" class="btn btn-light mt-2">Daha fazla bilgi edin</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 2. Kart -->
+                <div class="col-12 col-md-6 pe-1 pe-md-2">
+                    <div class="card h-100 mb-0 shadow-sm border-0 rounded-3 overflow-hidden">
+                        <div class="row g-0 flex-row-reverse">
+                            <div class="col-5 col-sm-4">
+                                <img src="res2/kart4.jpg" class="img-fluid rounded-end h-100 object-fit-cover"
+                                    alt="Amerikan Kahramanları">
+                            </div>
+                            <div class="col-7 col-sm-8">
+                                <div class="card-body py-4 px-3">
+                                    <h5 class="card-title fw-bold">Amerikan Kahramanları</h5>
+                                    <p class="card-text">
+                                        Askeri personel, ilk müdahale ekipleri, sağlık çalışanları, öğretmenler ve
+                                        öğrenciler için 500$ indirim.
+                                    </p>
+                                    <a href="#" class="btn btn-light mt-2">Daha fazla bilgi edin</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!--2'li Card-->
+        <div class="container-fluid my-5">
+            <div class="row g-0 align-items-stretch">
+                <!--1. Kart-->
+                <div class="col-12 col-md-8 p-0">
+                    <div class="card-item h-100">
+                        <img src="res2/kart3.jpg" alt="...">
+                        <div class="overlay">
+                            <h1>Daha Güvenli Seyahat Edin, Dinlenmiş Bir Şekilde Varın</h1>
+                            <p class="fs-5">Tam Otonom Sürüş (Denetimli)</p>
+                            <div class="d-grid gap-2 d-md-block mt-3">
+                                <button class="btn btn-primary" type="button">Demo FSD (Denetimli)</button>
+                                <button class="btn btn-light" type="button">Daha Fazla Bilgi Edin</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--2. Kart-->
+                <div class="col-12 col-md-4 p-0">
+                    <div class="card-item h-100">
+                        <img src="res2/kart2.png" alt="...">
+                        <div class="overlay">
+                            <h1>Standart Olarak Sunulan Özellikler</h1>
+                            <div class="d-grid gap-2 d-md-block mt-3">
+                                <button class="btn btn-primary" type="button">Keşfetmek</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!--Harita-->
+        <div class="container-fluid my-5">
+            <div class="row">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30782360.030288063!2d-140.13480636383582!3d38.5703190121339!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54eab584e432360b%3A0x1c3bb99243deb742!2sAmerika%20Birle%C5%9Fik%20Devletleri!5e0!3m2!1str!2str!4v1774368938277!5m2!1str!2str" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+        <!--Yazılar-->
+        <div class="container my-5">
+            <div class="row">
+                <div class="col-md-6 col-12">
+                    <h1 class="text-ayar" id="h1-ayar">Şarjınızı Bulun</h1>
+                    <p class="text-ayar fs-3" style="color: #5C5E62;">Size en yakın Tesla Supercharger ve Destination
+                        Charger şarj istasyonlarının
+                        ağını görüntüleyin.</p>
+                    <a href="#" class="btn btn-dark mt-2">Daha fazla bilgi edin</a>
+                    <a href="#" class="btn btn-light mt-2" style="background-color: #F4F4F4;">Daha fazla bilgi edin</a>
+                </div>
+                <div class="col-md-3 col-6">
+                    <h1 class="text-ayar" id="h1-ayar">36.388 <img src="res2/logu1.png" alt="..." width="50"
+                            class="mb-2 ps-0"></h1>
+                    <p class="text-ayar fs-3" style="color: #5C5E62;">Süperşarjlar</p>
+                </div>
+                <div class="col-md-3 col-6">
+                    <h1 class="text-ayar" id="h1-ayar">454 <img src="res2/logu2.png" alt="..." width="50"
+                            class="mb-2 ps-0"></h1>
+                    <p class="text-ayar fs-3" style="color: #5C5E62;">Varış Noktası Şarj Cihazları</p>
+                </div>
+            </div>
+        </div>
+        <!--Son Card Slider-->
+        <div id="slider3" class="carousel slide carousel-fade slider mb-4" data-bs-ride="carousel"
+            data-bs-interval="3000">
+            <div class="card-slider mx-3 mb-5">
+                <div class="carousel-indicators" id="card-indicators">
+                    <button type="button" data-bs-target="#slider3" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#slider3" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#slider3" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#slider3" data-bs-slide-to="3"></button>
+                    <button type="button" data-bs-target="#slider3" data-bs-slide-to="4"></button>
+                </div>
+                <!--1. Kart-->
+                <div class="card-item">
+                    <img src="res2/kart15.png">
+                    <div class="overlay">
+                        <h2 class="fs-1">Güneş Panelleri</h2>
+                        <p>Evinizi Enerjilendirin ve Elektrik Faturanızı Azalın</p>
+                        <div class="d-grid gap-2 d-md-block">
+                            <button class="btn btn-primary" type="button">Şimdi Sipariş Verin</button>
+                            <button class="btn btn-light" type="button">Daha Fazla Bilgi Edin</button>
+                        </div>
+                    </div>
+                </div>
+                <!--2. Kart-->
+                <div class="card-item">
+                    <img src="res2/kart16.png">
+                    <div class="overlay">
+                        <h2 class="fs-1">Powerwall</h2>
+                        <div class="d-grid gap-2 d-md-block">
+                            <p class="fs-5">Elektrik kesintileri sırasında ışıklarınızın yanmasını sağlayın.
+                            </p>
+                            <button class="btn btn-primary" type="button">Şimdi Sipariş Verin</button>
+                            <button class="btn btn-light" type="button">Daha Fazla Bilgi Edin</button>
+                        </div>
+                    </div>
+                </div>
+                <!--3. Kart-->
+                <div class="card-item">
+                    <img src="res2/kart17.png">
+                    <div class="overlay">
+                        <h2 class="fs-1">Megapack</h2>
+                        <div class="d-grid gap-2 d-md-block">
+                            <p class="fs-5">Devasa Enerji Desteği İçin Devasa Bataryala
+                            </p>
+                            <button class="btn btn-primary" type="button">Daha Fazla Bilgi Edin</button>
+                        </div>
+                    </div>
+                </div>
+                <!--4. Kart-->
+                <div class="card-item">
+                    <img src="res2/kart18.png">
+                    <div class="overlay">
+                        <h2 class="fs-1 ">Güneş Çatısı</h2>
+                        <div class="d-grid gap-2 d-md-block">
+                            <p class="fs-5 ">Çatınızla Temiz Enerji Üretin
+                            </p>
+                            <button class="btn btn-primary" type="button">Şimdi Sipariş Verin</button>
+                            <button class="btn btn-light" type="button">Daha Fazla Bilgi Edin</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Buttonlar-->
+            <button id="btncarousel" class="carousel-control-prev mx-3" type="button" data-bs-target="#slider3"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button id="btncarousel" class="carousel-control-next mx-3" type="button" data-bs-target="#slider3"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+        <!--Sabit Çubuk-->
+        <div class="d-flex justify-content-center gap-3 py-4 bg-white kutu">
+
+            <!-- 1. Kutu -->
+            <div class="simple-box">
+                <img src="res2/chat-box.png" width="26" height="26" class="me-3" alt="">
+                Bugün bir sürüş planlayın.
+            </div>
+
+            <!-- 2. Kutu -->
+            <div class="simple-box">
+                <img src="res2/wheel.png" width="26" height="26" class="me-3" alt="">
+                Bugün bir sürüş planlayın.
+            </div>
+
+        </div>
+    </main>
+    <footer class="tesla-footer">
+        <div class="footer-links">
+            <p style="  color: #5a5c60; text-shadow: none; display: inline;">Tesla © 2026</p>
+            <a href="#">Gizlilik ve Yasal Bilgiler</a>
+            <a href="#">Araç Geri Çağırmaları</a>
+            <a href="#">Temas etmek</a>
+            <a href="#">Haberler</a>
+            <a href="#">Güncellemeleri Alın</a>
+            <a href="#">Konumlar</a>
+            <a href="#">Öğrenmek</a>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
